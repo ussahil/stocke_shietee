@@ -29,7 +29,7 @@ class TradeEngine:
         else:
             return "itm_put"
 
-    def get_option_contracts(self,underlying,expiry,strikes):
+    def get_option_contracts(self,underlying,expiry,strike):
         contracts = []
 
         for c in self.client.list_options_contracts(
@@ -38,7 +38,7 @@ class TradeEngine:
             expiration_date=expiry,
             limit=1000
         ):
-            if c.strike_price in [strikes["atm"], strikes["otm_put"]]:
+            if c.strike_price == strike:
                 contracts.append(c)
         return contracts
     
@@ -48,11 +48,15 @@ class TradeEngine:
         
         return min(contracts,key=lambda x: abs(x.strike_price - spot_price))
     
-    def generate_trade(self, ticker, spot_price, timestamp):
+    def generate_trade(self, ticker, spot_price, timestamp,breakdown_strength):
         expiry = self.get_nearest_expiry(timestamp)
         strikes = self.get_strikes(spot_price)
 
-        contracts = self.get_option_contracts(ticker, expiry, strikes)
+        strike_type = self.choose_strike_type(breakdown_strength)
+        strike = strikes[strike_type]
+        
+
+        contracts = self.get_option_contracts(ticker, expiry, strike)
 
         best = self.select_best_contract(contracts, spot_price)
 

@@ -49,10 +49,12 @@ for i, candle in enumerate(aggs):
     if close < session_low * (1 - 0.001):
         print("========BREAKDOWN SIGNAL TRIGGERED==========")
 
+        breakdown_strength = (session_low - close) /session_low
         trade = engine.generate_trade(
             ticker="MSFT",
             spot_price=close,
-            timestamp=dt
+            timestamp=dt,
+            breakdown_strength=breakdown_strength
         )
 
         if trade:
