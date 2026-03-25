@@ -1,0 +1,11 @@
+[project]
+name = "stock-analysis-free-sai-proj"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "dotenv>=0.9.9",
+    "massive>=2.4.0",
+    "pytz>=2026.1.post1",
+]
